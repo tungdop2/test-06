@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Material availability | Supply planning</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">▦</span> Supply planning <span class="brand-divider"></span><span class="workspace">Material coordination</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><h1>Material availability</h1><p>Review warehouse stock against seven days of material demand.</p></div>
+      <div class="period"><span>Planning window</span><strong id="period">—</strong></div>
+    </section>
+
+    <div class="layout">
+      <div class="results">
+        <section class="metrics" aria-label="Material summary">
+          <div class="metric"><span>Materials in demand</span><strong id="total">—</strong></div>
+          <div class="metric"><span>Confirmed shortages</span><strong id="shortages" class="risk">—</strong></div>
+          <div class="metric"><span>Fully covered</span><strong id="covered" class="success">—</strong></div>
+          <div class="metric"><span>Unknown inventory</span><strong id="unknown" class="warning">—</strong></div>
+        </section>
+        <section class="panel review" aria-labelledby="review-title">
+          <div class="review-heading"><div><h2 id="review-title">Material review</h2><p id="row-count" aria-live="polite"></p></div><span class="source" id="source" hidden></span></div>
+          <div class="filters">
+            <label>Search materials<input id="search" type="search" placeholder="Enter material ID" disabled></label>
+            <label>Status<select id="status-filter" disabled><option value="">All statuses</option><option value="shortage">Shortage</option><option value="covered">Covered</option><option value="inventory unknown">Inventory unknown</option></select></label>
+            <label class="check"><input id="overdue" type="checkbox" disabled> Overdue only</label>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Material review results">
+            <table id="table" hidden>
+              <thead><tr><th scope="col">Material</th><th scope="col">Status</th><th scope="col">Demand</th><th scope="col">Stock</th><th scope="col">First shortage</th><th scope="col">Uncovered</th><th scope="col">Fulfillment</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="empty" class="empty">Loading the simulated dataset…</p>
+        </section>
+      </div>
+
+      <aside class="panel inputs" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Data inputs</h2>
+        <p>Upload two simulated CSVs with the same cutoff date.</p>
+        <form id="upload">
+          <label>Demand CSV<input id="demand-file" type="file" accept=".csv,text/csv" required></label>
+          <label>Inventory CSV<input id="inventory-file" type="file" accept=".csv,text/csv" required></label>
+          <button id="analyze" type="submit">Analyze CSVs</button>
+        </form>
+        <button id="load-demo" type="button" class="secondary">Load bicycle demo</button>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="input-note">Files are processed in your browser.</div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
